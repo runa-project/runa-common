@@ -1,13 +1,14 @@
 [workspace]
 resolver = "3"
-members = []
+members = [
+    "crates/runa-span",
+]
 
 [workspace.package]
-version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
-authors = ["Dmitriy Exle Morozov"]
+authors = ["Dmitry Exle Morozov"]
 repository = "https://github.com/runa-project/runa-common"
 
 [workspace.lints.rust]
