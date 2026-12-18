@@ -1,0 +1,15 @@
+[package]
+name = "runa-span"
+description = "Byte-offset source spans"
+version = "1.0.0"
+edition = { workspace = true }
+rust-version = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+repository = { workspace = true }
+readme = "README.md"
+keywords = ["span", "location", "range", "source", "no_std"]
+categories = ["parsing", "no-std", "no-std::no-alloc"]
+
+[lints]
+workspace = true
