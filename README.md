@@ -1,15 +1,15 @@
-# runa-common &emsp; [![Build Status]][actions] [![msrv]][Rust 1.88]
+# runa-common [![Build Status]][actions] [![msrv]][Rust 1.88]
 
 [Build Status]: https://img.shields.io/github/actions/workflow/status/runa-project/runa-common/ci.yml?branch=main
 [actions]: https://github.com/runa-project/runa-common/actions?query=branch%3Amain
 [msrv]: https://img.shields.io/badge/msrv-1.88-lightgray.svg
 [Rust 1.88]: https://blog.rust-lang.org/2025/06/26/Rust-1.88.0/
 
-Small, dependency-light building blocks shared by the [Runa Project](https://github.com/runa-project) crates.
+Shared utility Rust crates from the [Runa Project](https://github.com/runa-project). Each crate is published separately and can be used on its own.
 
-| Crate                           | Purpose                                            |
-| ------------------------------- | -------------------------------------------------- |
-| [`runa-span`](crates/runa-span) | Byte-offset source spans. `no_std`, no allocation. |
+| Crate                           | Version | Description              |
+| ------------------------------- | ------- | ------------------------ |
+| [`runa-span`](crates/runa-span) | `1.0.0` | Byte-offset source spans |
 
 ## Development
 
