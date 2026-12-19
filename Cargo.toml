@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/runa-span",
+    "crates/*",
 ]
 
 [workspace.package]
@@ -10,6 +10,11 @@ rust-version = "1.88"
 license = "MIT OR Apache-2.0"
 authors = ["Dmitry Exle Morozov"]
 repository = "https://github.com/runa-project/runa-common"
+
+[workspace.dependencies]
+runa-span = { path = "crates/runa-span", version = "1.0" }
+
+annotate-snippets = { version = "0.12" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

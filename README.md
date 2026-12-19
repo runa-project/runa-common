@@ -7,9 +7,10 @@
 
 Shared utility Rust crates from the [Runa Project](https://github.com/runa-project). Each crate is published separately and can be used on its own.
 
-| Crate                           | Version | Description              |
-| ------------------------------- | ------- | ------------------------ |
-| [`runa-span`](crates/runa-span) | `1.0.0` | Byte-offset source spans |
+| Crate                                       | Version | Description                                       |
+| ------------------------------------------- | ------- | ------------------------------------------------- |
+| [`runa-diagnostic`](crates/runa-diagnostic) | `0.1.0` | Diagnostics rendered as annotated source snippets |
+| [`runa-span`](crates/runa-span)             | `1.0.0` | Byte-offset source spans                          |
 
 ## Development
 
