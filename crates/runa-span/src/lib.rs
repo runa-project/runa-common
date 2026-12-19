@@ -1,8 +1,10 @@
 //! Byte-offset source spans.
 //!
-//! This crate provides [`Span`], a half-open range of `u32` offsets into a
-//! source text, used for diagnostics and for slicing the original input. It is
-//! a small stand-in for `rustc_span::Span`, without the global source map.
+//! This crate provides [`Span`], a half-open range of `u32` offsets that
+//! identifies a location in a source text, for example to report an error.
+//! A span converts to a [`Range`] to index the original
+//! input. It is a small stand-in for `rustc_span::Span`, without the global
+//! source map.
 
 #![no_std]
 
@@ -17,7 +19,7 @@ use core::ops::Range;
 /// A half-open byte range `[start, end)` into a source text.
 ///
 /// A `Span` is two `u32` offsets and occupies 8 bytes. Sources larger than
-/// `u32::MAX` bytes are not representable, use [`Span::try_from_usize`] to
+/// `u32::MAX` bytes are not representable; use [`Span::try_from_usize`] to
 /// detect that case at the boundary where offsets are produced.
 ///
 /// The invariant `start <= end` is checked by [`Span::new`]. The fields are
@@ -70,7 +72,8 @@ impl Span {
     ///
     /// Unlike [`Span::try_from_usize`], this does not report a bad input. It
     /// is for callers that have already established the bounds, for instance
-    /// by rejecting a source longer than [`u32::MAX`] bytes up front.
+    /// by rejecting a source longer than [`u32::MAX`] bytes up front. Use
+    /// [`Span::try_from_usize`] for offsets that are not known to be valid.
     ///
     /// Panics in debug builds if the bounds are violated. In release builds an
     /// offset past [`u32::MAX`] saturates, and a `start` past `end` is clamped
@@ -134,8 +137,8 @@ impl Span {
     ///
     /// # Panics
     ///
-    /// Panics if `range.start > range.end`. Use [`Span::try_from`] for a range
-    /// that is not known to be well formed.
+    /// Panics if `range.start > range.end`. Use [`TryFrom`] for a range that is
+    /// not known to be well formed.
     #[inline]
     #[must_use]
     #[track_caller]
@@ -238,8 +241,8 @@ impl Span {
 
     /// Returns `true` if `other` lies entirely within `self`.
     ///
-    /// Both bounds are inclusive, so every span contains itself, and an empty
-    /// span contains any empty span at an offset within `self`.
+    /// Both bounds are inclusive, so every span contains itself, and contains
+    /// any empty span located at one of its offsets, the two ends included.
     ///
     /// ```text
     /// self:  [=========]  1..10
@@ -349,7 +352,7 @@ const fn max(a: u32, b: u32) -> u32 {
     if a > b { a } else { b }
 }
 
-/// The error returned when a `Range` cannot be converted to a [`Span`].
+/// The error returned when a [`Range`] cannot be converted to a [`Span`].
 ///
 /// This happens if the range is inverted or its end exceeds `u32::MAX`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

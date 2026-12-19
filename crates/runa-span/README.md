@@ -2,7 +2,7 @@
 
 Byte-offset source spans.
 
-`Span` is a half-open range `[start, end)` of two `u32` offsets, eight bytes in total. It is used to point into the source text for diagnostics and to slice the original input without copying.
+`Span` is a half-open range `[start, end)` of two `u32` offsets, eight bytes in total. It identifies a location in a source text, for example to report an error, and converts to a `Range` to index the original input without copying.
 
 ```rust
 use runa_span::Span;
